@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX | Official Premium Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="container nav-flex">
+           <div class="logo-area">
+    <img src="FlexLogo.png" alt="FLEX" class="brand-logo">
+</div>
+
+            <ul class="main-nav">
+                <li class="has-submenu">
+                    <a href="#">Masculino</a>
+                    <div class="mega-menu">
+                        <div class="container mega-grid">
+                            <div class="mega-column">
+                                <h4>Calçados</h4>
+                                <a href="#">Tênis</a> <a href="#">Casual</a> <a href="#">Corrida</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>Roupas</h4>
+                                <a href="#">Camisetas</a> <a href="#">Shorts</a> <a href="#">Jaquetas</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#">Feminino</a></li>
+                <li><a href="#">Infantil</a></li>
+                <li><a href="#">Ofertas</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="main-search" placeholder="Buscar..." onkeyup="searchProducts()">
+                </div>
+                <div class="wishlist-trigger" onclick="toggleWishlist()">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wish-count">0</span>
+                </div>
+                <div class="cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <i class="fa-solid fa-user" onclick="openLogin()"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="filter-bar container">
+        <span>Filtrar:</span>
+        <button class="filter-btn active" onclick="filterByPromo('all')">Todos</button>
+        <button class="filter-btn" onclick="filterByPromo(20)">20% OFF</button>
+        <button class="filter-btn" onclick="filterByPromo(30)">30% OFF</button>
+        <button class="filter-btn" onclick="filterByPromo(40)">40% OFF</button>
+    </section>
+
+    <main class="container">
+        <div class="product-grid" id="product-list"></div>
+    </main>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header"><h3>CARRINHO</h3><span onclick="toggleCart()">&times;</span></div>
+        <div id="cart-items" class="sidebar-content">
+            </div>
+        <div class="sidebar-footer">
+            <div class="total">Total: <span id="cart-total">R$ 0,00</span></div>
+            <button class="btn-black w-100">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="wishlist-sidebar" class="sidebar">
+        <div class="sidebar-header"><h3>FAVORITOS</h3><span onclick="toggleWishlist()">&times;</span></div>
+        <div id="wishlist-items" class="sidebar-content">
+            </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2>ENTRAR</h2>
+            <form>
+                <input type="email" placeholder="E-mail" required>
+                <input type="password" placeholder="Senha" required>
+                <button type="submit" class="btn-black w-100">LOGAR</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

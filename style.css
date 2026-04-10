@@ -1,0 +1,260 @@
+/* --- Variáveis de Design FLEX --- */
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --gray-bg: #f5f5f5;
+    --gray-border: #e5e5e5;
+    --text-muted: #757575;
+    --accent-red: #d90429; /* Para Badges de Desconto */
+    --transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--white); color: var(--black); overflow-x: hidden; }
+.container { width: 94%; max-width: 1400px; margin: 0 auto; }
+
+/* --- Header & Nav (Baseado na Ref. Nike) --- */
+.main-header { 
+    height: 80px; 
+    background: var(--white); 
+    display: flex; 
+    align-items: center; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    border-bottom: 1px solid var(--gray-border);
+}
+
+.nav-flex { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.brand-logo { height: 65px; cursor: pointer; }
+
+.main-nav { display: flex; list-style: none; gap: 30px; }
+.main-nav a { 
+    text-decoration: none; 
+    color: var(--black); 
+    font-weight: 700; 
+    font-size: 16px; 
+    padding: 30px 0; 
+    border-bottom: 2px solid transparent;
+}
+.main-nav a:hover { border-bottom: 2px solid var(--black); }
+
+/* --- Mega Menu --- */
+.has-submenu:hover .mega-menu { display: block; opacity: 1; transform: translateY(0); }
+.mega-menu {
+    position: absolute; top: 80px; left: 0; width: 100%; 
+    background: var(--white); display: none; padding: 40px 0;
+    border-top: 1px solid var(--gray-border); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    animation: slideDown 0.4s ease forwards;
+}
+
+.mega-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.mega-column h4 { margin-bottom: 15px; font-size: 18px; font-weight: 700; }
+.mega-column a { display: block; padding: 6px 0; font-weight: 400; color: var(--text-muted); font-size: 14px; border: none; }
+.mega-column a:hover { color: var(--black); }
+
+/* --- Header Actions & Search --- */
+.header-actions { display: flex; align-items: center; gap: 20px; font-size: 22px; }
+.search-box { 
+    background: var(--gray-bg); 
+    padding: 10px 18px; 
+    border-radius: 25px; 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    transition: var(--transition);
+}
+.search-box:focus-within { background: #e2e2e2; width: 250px; }
+.search-box input { border: none; background: transparent; outline: none; font-size: 14px; width: 140px; }
+.cart-btn, .wishlist-trigger { position: relative; cursor: pointer; transition: var(--transition); }
+.cart-btn:hover, .wishlist-trigger:hover { opacity: 0.6; }
+
+#cart-count, #wish-count { 
+    position: absolute; top: -8px; right: -10px; 
+    background: var(--black); color: var(--white); 
+    font-size: 10px; padding: 2px 7px; border-radius: 50%; font-weight: bold;
+}
+
+/* --- Filtros de Oferta --- */
+.filter-bar { padding: 40px 0 20px 0; display: flex; align-items: center; gap: 15px; }
+.filter-bar span { font-weight: 700; text-transform: uppercase; font-size: 14px; }
+.filter-btn { 
+    background: var(--gray-bg); border: 1px solid var(--gray-border); 
+    padding: 8px 20px; border-radius: 20px; cursor: pointer; 
+    font-weight: 600; transition: var(--transition);
+}
+.filter-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+/* --- Grid de Produtos (Aumentado) --- */
+.product-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+    gap: 20px; 
+    margin: 30px 0 80px 0;
+}
+
+.product-card { position: relative; cursor: pointer; transition: var(--transition); }
+.img-wrapper { position: relative; background: var(--gray-bg); overflow: hidden; aspect-ratio: 1/1.1; }
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+.product-card:hover img { transform: scale(1.05); }
+
+.card-actions { 
+    position: absolute; bottom: -60px; left: 0; width: 100%; 
+    display: flex; gap: 1px; transition: var(--transition); 
+}
+.product-card:hover .card-actions { bottom: 0; }
+.card-actions button { 
+    flex: 1; padding: 15px; background: var(--black); color: var(--white); 
+    border: none; cursor: pointer; font-size: 18px; 
+}
+.card-actions button:hover { background: #333; }
+
+.badge { 
+    position: absolute; top: 15px; left: 15px; 
+    background: var(--accent-red); color: var(--white); 
+    padding: 4px 10px; font-weight: 900; font-size: 12px; 
+}
+
+.p-info { padding: 15px 0; }
+.p-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.p-info p { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+.prices { display: flex; gap: 10px; align-items: center; }
+.old-price { text-decoration: line-through; color: var(--text-muted); font-size: 14px; }
+.new-price { color: var(--accent-red); font-weight: 900; font-size: 16px; }
+
+/* --- Sidebars (Favoritos e Carrinho) --- */
+.sidebar { 
+    position: fixed; right: -450px; top: 0; width: 400px; height: 100%; 
+    background: var(--white); z-index: 2000; 
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1); 
+    transition: var(--transition); padding: 40px;
+    display: flex; flex-direction: column;
+}
+.sidebar.active { right: 0; }
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.sidebar-header h3 { font-weight: 900; letter-spacing: -1px; }
+.sidebar-header span { font-size: 30px; cursor: pointer; }
+
+.sidebar-content { flex: 1; overflow-y: auto; }
+.sidebar-footer { border-top: 1px solid var(--gray-border); padding-top: 20px; }
+.total { display: flex; justify-content: space-between; font-weight: 900; font-size: 20px; margin-bottom: 20px; }
+
+/* --- Modais --- */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 3000; }
+.modal-box { 
+    width: 400px; background: var(--white); margin: 100px auto; 
+    padding: 50px; position: relative; text-align: center; 
+    animation: slideDown 0.4s ease;
+}
+.modal-box h2 { font-weight: 900; font-size: 24px; margin: 20px 0; }
+.modal-box input { 
+    width: 100%; padding: 15px; margin-bottom: 10px; 
+    border: 1px solid var(--gray-border); outline: none; 
+}
+.btn-black { 
+    background: var(--black); color: var(--white); border: none; 
+    padding: 16px; font-weight: 700; cursor: pointer; width: 100%; 
+    text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-black:hover { opacity: 0.8; }
+
+/* --- Animações --- */
+@keyframes slideDown { 
+    from { opacity: 0; transform: translateY(-20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* --- RESPONSIVIDADE (Ajustes para Celular) --- */
+
+@media (max-width: 768px) {
+    /* Ajuste do Header */
+    .main-header {
+        height: 70px;
+    }
+    
+    .brand-logo {
+        height: 45px; /* Logo menor no celular */
+    }
+
+    /* Esconde o menu de texto lateral para ganhar espaço */
+    .main-nav {
+        display: none; 
+    }
+
+    /* Ajuste da Barra de Busca */
+    .search-box {
+        padding: 8px 12px;
+    }
+    
+    .search-box input {
+        width: 80px; /* Busca menor para não empurrar os ícones */
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    /* Grid de Produtos: 2 colunas no celular (estilo Nike/Adidas) */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    /* Ajuste dos botões de ação nos produtos */
+    .card-actions {
+        bottom: 0; /* Sempre visível no celular já que não tem 'hover' */
+        opacity: 0.9;
+    }
+    
+    .card-actions button {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .p-info h3 {
+        font-size: 14px;
+    }
+
+    /* Sidebar (Carrinho/Favoritos) ocupa quase a tela toda no celular */
+    .sidebar {
+        width: 85%;
+        padding: 20px;
+    }
+
+    /* Barra de Filtros com Scroll Horizontal */
+    .filter-bar {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 20px 0;
+        display: block; /* Permite o scroll */
+    }
+    
+    .filter-bar span {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .filter-btn {
+        display: inline-block;
+        margin-right: 5px;
+    }
+
+    /* Ajuste do Modal de Login */
+    .modal-box {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}
+
+/* Ajuste para telas muito pequenas (iPhone SE, etc) */
+@media (max-width: 380px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 coluna se a tela for minúscula */
+    }
+    
+    .search-box {
+        display: none; /* Esconde busca em telas micro para não quebrar o topo */
+    }
+}
